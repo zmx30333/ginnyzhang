@@ -1,21 +1,23 @@
 const STORAGE_KEY = "ginny-growth-journal-v1";
 const TASKS_KEY = "ginny-growth-tasks-v1";
+const BIRTHDAY = "2026-02-04";
 
 const defaultTasks = [
-  "阅读 20 分钟",
-  "英语听力或朗读",
-  "户外运动 30 分钟",
-  "艺术或音乐练习",
-  "整理自己的小空间",
-  "睡前一句感恩日记",
+  "记录喂养情况",
+  "记录白天小睡和夜间睡眠",
+  "清醒时趴玩 2-3 次",
+  "亲子说话、唱歌或读布书",
+  "观察翻身、抓握和追视",
+  "户外散步或窗边看光影",
+  "记录便便、皮肤和情绪状态",
 ];
 
 const seedRecords = [
   {
     id: "seed-1",
-    title: "今天开始建立 Ginny 的成长时间线",
+    title: "今天开始记录 Ginny 的 5 个月时光",
     category: "家庭",
-    note: "这是一个测试印记。未来可以把她的作品、照片、旅行、阅读和重要时刻都放在这里。",
+    note: "这是一个测试印记。现在更适合记录喂养、睡眠、趴玩、翻身、表情、声音和家人的陪伴。等她长大后，这些细节会变成很珍贵的入口。",
     date: new Date().toISOString(),
     image: "",
   },
@@ -30,6 +32,7 @@ const state = {
 
 const selectors = {
   year: document.querySelector("#year"),
+  babyAge: document.querySelector("#babyAge"),
   planDate: document.querySelector("#planDate"),
   taskList: document.querySelector("#taskList"),
   taskForm: document.querySelector("#taskForm"),
@@ -107,8 +110,30 @@ function updateProgress() {
     : "今天还没有计划";
   selectors.progressCopy.textContent =
     percent === 100
-      ? "今天的努力已经完整留下来了。"
-      : "完成一件小事，也值得被认真记住。";
+      ? "今天的照护节奏已经完整留下来了。"
+      : "一次回应、一次拥抱、一次观察，都值得被认真记住。";
+}
+
+function updateBabyAge() {
+  const birth = new Date(`${BIRTHDAY}T00:00:00`);
+  const now = new Date();
+  let months =
+    (now.getFullYear() - birth.getFullYear()) * 12 +
+    now.getMonth() -
+    birth.getMonth();
+
+  if (now.getDate() < birth.getDate()) {
+    months -= 1;
+  }
+
+  const monthAnchor = new Date(birth);
+  monthAnchor.setMonth(birth.getMonth() + months);
+  const days = Math.max(
+    0,
+    Math.floor((now - monthAnchor) / (1000 * 60 * 60 * 24)),
+  );
+
+  selectors.babyAge.textContent = `${months} 个月 ${days} 天`;
 }
 
 function renderTasks() {
@@ -330,6 +355,7 @@ function bindEvents() {
 
 function init() {
   selectors.year.textContent = new Date().getFullYear();
+  updateBabyAge();
   state.date = todayString();
   selectors.planDate.value = state.date;
   state.tasks = loadTasks(state.date);

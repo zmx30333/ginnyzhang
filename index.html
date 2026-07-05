@@ -7,13 +7,13 @@
       name="description"
       content="Ginny Zhang 的成长计划、每日清单和家庭记忆时间线。"
     />
-    <title>Ginny Zhang | Growth Journal</title>
+    <title>Ginny Zhang | Baby Growth Journal</title>
     <link rel="preconnect" href="https://images.unsplash.com" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#today" aria-label="Ginny Zhang Growth Journal">
+      <a class="brand" href="#today" aria-label="Ginny Zhang Baby Growth Journal">
         <span class="brand-mark">G</span>
         <span>Ginny Zhang</span>
       </a>
@@ -29,13 +29,28 @@
     <main class="app-shell" id="today">
       <section class="hero-panel">
         <div class="hero-copy">
-          <p class="eyebrow">Growth Journal</p>
-          <h1>把每天的小事，留成一生可以回看的光。</h1>
+          <p class="eyebrow">Baby Growth Journal</p>
+          <h1>把 Ginny 最初的每一天，温柔地留在时间里。</h1>
           <p>
-            这里记录 Ginny 的每日计划、家人的陪伴、作品、照片和成长瞬间。当前是测试版，数据保存在这台浏览器里。
+            Ginny Zhang 出生于 2026 年 2 月 4 日。这里记录她的喂养、睡眠、亲子互动、身体练习和每一个小小变化。
           </p>
         </div>
         <div class="hero-photo" aria-hidden="true"></div>
+      </section>
+
+      <section class="baby-status" aria-label="Ginny 当前阶段">
+        <div>
+          <span>出生日期</span>
+          <strong>2026-02-04</strong>
+        </div>
+        <div>
+          <span>当前月龄</span>
+          <strong id="babyAge">计算中</strong>
+        </div>
+        <div>
+          <span>阶段重点</span>
+          <strong>安全陪伴、规律作息、感官探索</strong>
+        </div>
       </section>
 
       <section class="dashboard-grid">
@@ -43,7 +58,7 @@
           <div class="panel-heading">
             <div>
               <p class="section-kicker">Today</p>
-              <h2>今日计划</h2>
+              <h2>今日照护清单</h2>
             </div>
             <input class="date-input" id="planDate" type="date" />
           </div>
@@ -54,7 +69,7 @@
             </div>
             <div>
               <strong id="progressTitle">还没开始</strong>
-              <p id="progressCopy">完成一件小事，也值得被认真记住。</p>
+              <p id="progressCopy">一次回应、一次拥抱、一次观察，都值得被认真记住。</p>
             </div>
           </div>
 
@@ -65,8 +80,8 @@
               id="taskInput"
               type="text"
               maxlength="32"
-              placeholder="添加今天的小任务"
-              aria-label="添加今天的小任务"
+              placeholder="添加今天的照护事项"
+              aria-label="添加今天的照护事项"
             />
             <button class="button primary" type="submit">添加</button>
           </form>
@@ -88,19 +103,19 @@
                 id="recordTitle"
                 type="text"
                 maxlength="48"
-                placeholder="比如：第一次独立读完一本书"
+                placeholder="比如：今天会翻身了"
                 required
               />
             </label>
             <label>
               分类
               <select id="recordCategory">
-                <option value="学习">学习</option>
-                <option value="运动">运动</option>
-                <option value="艺术">艺术</option>
-                <option value="旅行">旅行</option>
+                <option value="喂养">喂养</option>
+                <option value="睡眠">睡眠</option>
+                <option value="身体练习">身体练习</option>
+                <option value="表情声音">表情声音</option>
                 <option value="家庭">家庭</option>
-                <option value="一句话">一句话</option>
+                <option value="健康观察">健康观察</option>
               </select>
             </label>
             <label class="wide-field">
@@ -109,12 +124,12 @@
                 id="recordNote"
                 rows="5"
                 maxlength="500"
-                placeholder="写下今天发生了什么、她怎么努力、你想对未来的她说什么。"
+                placeholder="写下今天她吃得怎么样、睡得怎么样、有什么新表情、新动作，或者你想对未来的她说什么。"
                 required
               ></textarea>
             </label>
             <label class="upload-box wide-field">
-              <span>上传照片或作品截图</span>
+              <span>上传照片、视频截图或小月龄记录图</span>
               <input id="recordImage" type="file" accept="image/*" />
               <img id="imagePreview" alt="" hidden />
             </label>
@@ -127,27 +142,27 @@
         <div class="section-heading">
           <div>
             <p class="section-kicker">Plan</p>
-            <h2>成长不是打卡，是慢慢看见自己。</h2>
+            <h2>5 个月左右的计划，重点是安全、回应和探索。</h2>
           </div>
           <p>
-            计划可以每天调整，但希望保留几个长期方向：阅读、表达、身体、艺术、好奇心和家人之间的连接。
+            这个阶段不追求训练成果，更重要的是稳定作息、充分回应、适度趴玩、亲子语言输入和温柔观察。
           </p>
         </div>
         <div class="pillar-grid">
           <article class="pillar-card">
             <span>01</span>
-            <h3>稳定的日常</h3>
-            <p>用可完成的小任务建立节奏，让努力变得具体。</p>
+            <h3>照护节律</h3>
+            <p>记录喂养、睡眠、换尿布和情绪变化，帮家人理解她的节奏。</p>
           </article>
           <article class="pillar-card">
             <span>02</span>
-            <h3>被看见的成长</h3>
-            <p>家长用照片、文字和作品记录每一个认真生活的瞬间。</p>
+            <h3>身体探索</h3>
+            <p>在清醒且有人看护时进行趴玩、翻身观察和抓握互动。</p>
           </article>
           <article class="pillar-card">
             <span>03</span>
-            <h3>未来的回望</h3>
-            <p>当她长大后，可以沿着时间线看见家人如何陪她走来。</p>
+            <h3>亲子回应</h3>
+            <p>多说话、多对视、多回应她的声音，让安全感慢慢长出来。</p>
           </article>
         </div>
       </section>

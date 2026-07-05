@@ -152,6 +152,33 @@ a {
   box-shadow: var(--shadow);
 }
 
+.baby-status {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.baby-status div {
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.baby-status span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.baby-status strong {
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
 .hero-copy {
   display: flex;
   flex-direction: column;
@@ -535,6 +562,7 @@ textarea {
   }
 
   .hero-panel,
+  .baby-status,
   .dashboard-grid,
   .pillar-grid,
   .memory-card {
