@@ -5,159 +5,181 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="一家专注于可靠交付、长期合作和高质量服务的现代企业官网。"
+      content="Ginny Zhang 的成长计划、每日清单和家庭记忆时间线。"
     />
-    <title>公司名称 | 可靠的企业服务伙伴</title>
+    <title>Ginny Zhang | Growth Journal</title>
     <link rel="preconnect" href="https://images.unsplash.com" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="返回首页">
-        <span class="brand-mark">C</span>
-        <span>公司名称</span>
+      <a class="brand" href="#today" aria-label="Ginny Zhang Growth Journal">
+        <span class="brand-mark">G</span>
+        <span>Ginny Zhang</span>
       </a>
       <nav class="nav" aria-label="主导航">
-        <a href="#services">服务</a>
-        <a href="#advantages">优势</a>
-        <a href="#cases">案例</a>
-        <a href="#contact">联系</a>
+        <a href="#today">今日</a>
+        <a href="#record">记录</a>
+        <a href="#timeline">时间线</a>
+        <a href="#vision">成长计划</a>
       </nav>
-      <a class="header-action" href="#contact">预约沟通</a>
+      <button class="ghost-button" id="exportData" type="button">导出</button>
     </header>
 
-    <main id="top">
-      <section class="hero" aria-label="公司介绍">
-        <div class="hero-media" aria-hidden="true"></div>
-        <div class="hero-content">
-          <p class="eyebrow">Enterprise Website</p>
-          <h1>把专业能力，变成客户看得见的信任。</h1>
-          <p class="hero-copy">
-            我们为成长型企业提供清晰、稳定、可持续的解决方案，从需求梳理到落地交付，帮助团队更高效地服务客户。
+    <main class="app-shell" id="today">
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Growth Journal</p>
+          <h1>把每天的小事，留成一生可以回看的光。</h1>
+          <p>
+            这里记录 Ginny 的每日计划、家人的陪伴、作品、照片和成长瞬间。当前是测试版，数据保存在这台浏览器里。
           </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#contact">获取方案</a>
-            <a class="button secondary" href="#services">了解服务</a>
-          </div>
         </div>
+        <div class="hero-photo" aria-hidden="true"></div>
       </section>
 
-      <section class="section intro" aria-label="公司数据">
-        <div>
-          <p class="section-kicker">About Us</p>
-          <h2>以结果为导向的企业服务团队</h2>
-        </div>
-        <div class="stats">
-          <div>
-            <strong>8+</strong>
-            <span>年行业经验</span>
+      <section class="dashboard-grid">
+        <aside class="panel planner-panel" aria-label="今日计划">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Today</p>
+              <h2>今日计划</h2>
+            </div>
+            <input class="date-input" id="planDate" type="date" />
           </div>
-          <div>
-            <strong>120+</strong>
-            <span>服务项目</span>
+
+          <div class="progress-card">
+            <div class="progress-ring" id="progressRing">
+              <span id="progressPercent">0%</span>
+            </div>
+            <div>
+              <strong id="progressTitle">还没开始</strong>
+              <p id="progressCopy">完成一件小事，也值得被认真记住。</p>
+            </div>
           </div>
-          <div>
-            <strong>95%</strong>
-            <span>客户续约率</span>
+
+          <ul class="task-list" id="taskList"></ul>
+
+          <form class="inline-form" id="taskForm">
+            <input
+              id="taskInput"
+              type="text"
+              maxlength="32"
+              placeholder="添加今天的小任务"
+              aria-label="添加今天的小任务"
+            />
+            <button class="button primary" type="submit">添加</button>
+          </form>
+        </aside>
+
+        <section class="panel record-panel" id="record" aria-label="添加成长记录">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Family Notes</p>
+              <h2>添加一条印记</h2>
+            </div>
+            <span class="soft-badge">本地测试版</span>
           </div>
-        </div>
+
+          <form class="record-form" id="recordForm">
+            <label>
+              标题
+              <input
+                id="recordTitle"
+                type="text"
+                maxlength="48"
+                placeholder="比如：第一次独立读完一本书"
+                required
+              />
+            </label>
+            <label>
+              分类
+              <select id="recordCategory">
+                <option value="学习">学习</option>
+                <option value="运动">运动</option>
+                <option value="艺术">艺术</option>
+                <option value="旅行">旅行</option>
+                <option value="家庭">家庭</option>
+                <option value="一句话">一句话</option>
+              </select>
+            </label>
+            <label class="wide-field">
+              记录
+              <textarea
+                id="recordNote"
+                rows="5"
+                maxlength="500"
+                placeholder="写下今天发生了什么、她怎么努力、你想对未来的她说什么。"
+                required
+              ></textarea>
+            </label>
+            <label class="upload-box wide-field">
+              <span>上传照片或作品截图</span>
+              <input id="recordImage" type="file" accept="image/*" />
+              <img id="imagePreview" alt="" hidden />
+            </label>
+            <button class="button primary wide-field" type="submit">保存印记</button>
+          </form>
+        </section>
       </section>
 
-      <section class="section" id="services">
+      <section class="section-band" id="vision">
         <div class="section-heading">
-          <p class="section-kicker">Services</p>
-          <h2>核心服务</h2>
+          <div>
+            <p class="section-kicker">Plan</p>
+            <h2>成长不是打卡，是慢慢看见自己。</h2>
+          </div>
+          <p>
+            计划可以每天调整，但希望保留几个长期方向：阅读、表达、身体、艺术、好奇心和家人之间的连接。
+          </p>
         </div>
-        <div class="service-grid">
-          <article class="card">
-            <span class="card-index">01</span>
-            <h3>战略咨询</h3>
-            <p>梳理业务目标、市场定位和增长路径，让团队的每一步行动都有清晰依据。</p>
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <span>01</span>
+            <h3>稳定的日常</h3>
+            <p>用可完成的小任务建立节奏，让努力变得具体。</p>
           </article>
-          <article class="card">
-            <span class="card-index">02</span>
-            <h3>方案实施</h3>
-            <p>围绕客户场景设计可执行方案，并通过项目管理机制保障高质量交付。</p>
+          <article class="pillar-card">
+            <span>02</span>
+            <h3>被看见的成长</h3>
+            <p>家长用照片、文字和作品记录每一个认真生活的瞬间。</p>
           </article>
-          <article class="card">
-            <span class="card-index">03</span>
-            <h3>持续运营</h3>
-            <p>提供长期支持、数据复盘和流程优化，帮助业务能力持续沉淀。</p>
+          <article class="pillar-card">
+            <span>03</span>
+            <h3>未来的回望</h3>
+            <p>当她长大后，可以沿着时间线看见家人如何陪她走来。</p>
           </article>
         </div>
       </section>
 
-      <section class="band" id="advantages">
-        <div class="section">
-          <div class="section-heading">
-            <p class="section-kicker">Why Us</p>
-            <h2>选择我们的理由</h2>
-          </div>
-          <div class="advantage-list">
-            <div>
-              <h3>沟通透明</h3>
-              <p>关键节点、风险和进度及时同步，合作过程清楚可控。</p>
-            </div>
-            <div>
-              <h3>交付稳定</h3>
-              <p>用成熟流程拆解复杂项目，降低不确定性，保证结果质量。</p>
-            </div>
-            <div>
-              <h3>长期视角</h3>
-              <p>不只完成一次项目，更关注能力建设和后续增长空间。</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section cases" id="cases">
+      <section class="timeline-section" id="timeline">
         <div class="section-heading">
-          <p class="section-kicker">Cases</p>
-          <h2>典型合作场景</h2>
-        </div>
-        <div class="case-layout">
-          <div class="case-copy">
-            <h3>从业务梳理到上线运营的一体化支持</h3>
-            <p>
-              面向制造、科技、专业服务等企业，我们帮助客户建立标准化服务流程、优化对外展示，并提升销售线索转化效率。
-            </p>
+          <div>
+            <p class="section-kicker">Timeline</p>
+            <h2>成长时间线</h2>
           </div>
-          <ul class="case-points">
-            <li>品牌官网与数字化触点建设</li>
-            <li>客户旅程和业务流程优化</li>
-            <li>项目管理、数据复盘和持续迭代</li>
-          </ul>
+          <button class="ghost-button danger" id="clearRecords" type="button">
+            清空测试记录
+          </button>
         </div>
-      </section>
-
-      <section class="contact" id="contact">
-        <div>
-          <p class="section-kicker">Contact</p>
-          <h2>聊聊你的业务目标</h2>
-          <p>把你的公司介绍、服务范围和联系方式替换进来，这个官网就可以作为 Cloudflare Pages 静态站直接部署。</p>
-        </div>
-        <form class="contact-form" name="contact" method="post">
-          <label>
-            姓名
-            <input type="text" name="name" placeholder="你的姓名" />
-          </label>
-          <label>
-            邮箱
-            <input type="email" name="email" placeholder="name@example.com" />
-          </label>
-          <label>
-            需求
-            <textarea name="message" rows="4" placeholder="简单说说你想咨询的内容"></textarea>
-          </label>
-          <button class="button primary" type="submit">发送咨询</button>
-        </form>
+        <div class="timeline" id="timelineList"></div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span>© <span id="year"></span> 公司名称</span>
-      <a href="mailto:hello@example.com">hello@example.com</a>
+      <span>© <span id="year"></span> Ginny Zhang Growth Journal</span>
+      <span>Built for test.ginnyzhang.com</span>
     </footer>
+
+    <template id="taskTemplate">
+      <li class="task-item">
+        <label>
+          <input type="checkbox" />
+          <span></span>
+        </label>
+        <button type="button" aria-label="删除任务">×</button>
+      </li>
+    </template>
 
     <script src="./script.js"></script>
   </body>
